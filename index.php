@@ -2,7 +2,7 @@
 //Declaro un array con los 6 lenguajes
 $lenguajes = [
     "PHP",
-    "JavaScript",
+    "Java",
     "Python",
     "JavaScript",
     "C",
