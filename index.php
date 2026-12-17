@@ -1,61 +1,82 @@
-
 <?php
 
 // Declaro un array con los 6 lenguajes
 $lenguajes = [
-        "PHP" => 1995,
-        "Java" => 1995,
-        "Python" => 1991,
-        "JavaScript" => 1995,
-        "C" => 1972,
-        "Kotlin" => 2011
+        "PHP" => [
+                "year" => 1995,
+                "descripcion" => "Desarrollo web en el servidor",
+                "imagen" => "img/php.svg",
+                "web" => "https://www.php.net"
+        ],
+        "Java" => [
+                "year" => 1995,
+                "descripcion" => "Aplicaciones multiplataforma",
+                "imagen" => "img/java.svg",
+                "web" => "https://www.java.com"
+        ],
+        "Python" => [
+                "year" => 1991,
+                "descripcion" => "Inteligencia artificial y automatización",
+                "imagen" => "img/python.svg",
+                "web" => "https://www.python.org"
+        ],
+        "JavaScript" => [
+                "year" => 1995,
+                "descripcion" => "Aplicaciones web interactivas",
+                "imagen" => "img/javascript.svg",
+                "web" => "https://developer.mozilla.org/es/docs/Web/JavaScript"
+        ],
+        "C" => [
+                "year" => 1972,
+                "descripcion" => "Programación de sistemas",
+                "imagen" => "img/c.svg",
+                "web" => "https://www.open-std.org/jtc1/sc22/wg14/"
+        ],
+        "Kotlin" => [
+                "year" => 2011,
+                "descripcion" => "Aplicaciones Android y multiplataforma",
+                "imagen" => "img/kotlin.svg",
+                "web" => "https://kotlinlang.org"
+        ]
 ];
 
-// Número de lenguajes
-$numeroLenguajes = count($lenguajes);
+$html = "";
 
-// Variable donde guardaremos las tarjetas HTML
-$html_tarjetas_lenguaje = "";
+foreach ($lenguajes as $lenguaje => $datosLenguaje) {
 
-// Año actual
-$year_actual = (int) date("Y");
+    $html .= <<<HTML
 
-// Recorremos el array
-foreach ($lenguajes as $lenguaje => $year) {
-
-    // Calculamos cuántos años han pasado
-    $diff = $year_actual - $year;
-
-    // Creamos una tarjeta
-    $html_tarjetas_lenguaje .= <<<HTML
     <div class="col-4">
         <div class="card h-100">
-            <div class="card-body text-center">
 
-                <div class="display-6 text-primary">
-                    &lt;/&gt;
-                </div>
+            <img src="{$datosLenguaje["imagen"]}"
+                 alt="Logo de {$lenguaje}"
+                 class="card-img-top w-25 mx-auto mt-3">
 
-                <h3 class="card-title">
-                    $lenguaje
-                </h3>
+            <div class="card-body text-center d-flex flex-column">
 
-                <p class="card-text text-secondary">
-                    Año de aparición
-                </p>
-
-                <p class="fs-4 fw-bold">
-                    $year
-                </p>
+                <h3 class="card-title">$lenguaje</h3>
 
                 <p class="card-text text-secondary">
-                    Hace $diff años
+                    Año de aparición: {$datosLenguaje["year"]}
                 </p>
+
+                <p class="card-text">
+                    {$datosLenguaje["descripcion"]}
+                </p>
+
+                <a href="{$datosLenguaje["web"]}"
+                   target="_blank"
+                   rel="noopener noreferrer"
+                   class="btn btn-primary mt-auto">
+                    Página oficial
+                </a>
 
             </div>
         </div>
     </div>
-    HTML;
+
+HTML;
 }
 
 ?>
@@ -65,52 +86,30 @@ foreach ($lenguajes as $lenguaje => $year) {
 
 <head>
     <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Catálogo de lenguajes</title>
 
-    <meta
-            name="viewport"
-            content="width=device-width, initial-scale=1"
-    >
-
-    <title>Historia de los lenguajes</title>
-
-    <!-- Bootstrap -->
-    <link
-            rel="stylesheet"
-            href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css"
-    >
+    <link rel="stylesheet"
+          href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css">
 </head>
 
 <body class="bg-light">
 
-<!-- Presentación de resultados -->
-
 <div class="container mt-4">
 
-    <h1>Historia de los lenguajes</h1>
+    <h1>Catálogo de lenguajes de programación</h1>
 
-    <p>
-        Tenemos <?= $numeroLenguajes ?> lenguajes en nuestro catálogo.
-    </p>
+    <p>Tenemos 6 lenguajes en nuestro catálogo.</p>
 
     <hr>
 
-    <!--
-        ROW:
-        Aquí ponemos todas las tarjetas.
-
-        COL-4:
-        Cada tarjeta ocupa 4 de las 12 columnas de Bootstrap,
-        por lo que caben 3 tarjetas por fila.
-    -->
-
     <div class="row g-3">
 
-        <?= $html_tarjetas_lenguaje ?>
+        <?= $html ?>
 
     </div>
 
 </div>
 
 </body>
-
 </html>
